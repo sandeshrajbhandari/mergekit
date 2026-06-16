@@ -1,0 +1,26 @@
+{
+    "model_type": "gemma4",
+    "architectures": [
+        "Gemma4ForConditionalGeneration"
+    ],
+    "pre_weights": [
+        {
+            "name": "model.language_model.model.embed_tokens.weight",
+            "is_embed": true
+        }
+    ],
+    "post_weights": [
+        {
+            "name": "model.language_model.model.embed_tokens.weight",
+            "is_embed": true,
+            "optional": true,
+            "tied_names": [
+                "model.language_model.model.embed_tokens.weight"
+            ]
+        }
+    ],
+    "num_layers_config_key": "text_config.num_hidden_layers",
+    "layer_templates": {
+        "weights": []
+    }
+}
