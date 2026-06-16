@@ -208,6 +208,11 @@ def get_out_arch_info(
     set_config_value(
         cfg_out, arch_info_out.vocab_size_config_key or "vocab_size", new_vocab_size
     )
+    if hasattr(cfg_out, "text_config"):
+        if isinstance(cfg_out.text_config, dict) and "vocab_size" in cfg_out.text_config:
+            cfg_out.text_config["vocab_size"] = new_vocab_size
+        elif hasattr(cfg_out.text_config, "vocab_size"):
+            cfg_out.text_config.vocab_size = new_vocab_size
     for key in [
         "pad_token_id",
         "eos_token_id",
